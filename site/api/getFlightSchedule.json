@@ -1,0 +1,10 @@
+{
+  "origin": "서울(ICN)",
+  "destination": "도쿄(NRT)",
+  "date": "2026-08-15",
+  "flights": [
+    { "flight_no": "IB123", "departure": "09:20", "arrival": "11:40", "cabin": "이코노미/비즈니스", "fare_from": "189,000원" },
+    { "flight_no": "IB127", "departure": "13:50", "arrival": "16:10", "cabin": "이코노미/비즈니스", "fare_from": "205,000원" },
+    { "flight_no": "IB131", "departure": "19:05", "arrival": "21:25", "cabin": "이코노미", "fare_from": "168,000원" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "pnr": "AB12CD",
+  "passenger": "김민서",
+  "status": "확정",
+  "flight_no": "IB123",
+  "route": "서울(ICN) → 도쿄(NRT)",
+  "departure": "2026-08-15 09:20 (KST)",
+  "arrival": "2026-08-15 11:40 (JST)",
+  "cabin": "이코노미 스탠다드",
+  "seat": "23A",
+  "baggage": "위탁 1개(23kg) 포함",
+  "checkin_status": "미완료"
+}

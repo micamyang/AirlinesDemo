@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>운항 정보 · Infobip Airlines</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <div class="page-head">
+    <div class="page-head-inner">
+      <h1>운항 정보</h1>
+      <p>편명으로 실시간 운항 상태를 조회하세요.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>운항 상태 조회</h2>
+      <form class="form" id="statusForm">
+        <div class="form-row">
+          <label for="flightNo">편명</label>
+          <input id="flightNo" placeholder="예: IB123" value="IB123" />
+        </div>
+        <button class="btn-primary" type="submit">조회</button>
+      </form>
+      <div id="statusResult" class="mt-16"></div>
+    </div>
+
+    <div class="card">
+      <h2>주요 노선 시간표</h2>
+      <div id="scheduleAll" class="muted">불러오는 중...</div>
+    </div>
+  </div>
+
+  <script type="module" src="app/flightinfo.js"></script>
+</body>
+</html>

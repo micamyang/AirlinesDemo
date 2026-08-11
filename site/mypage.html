@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이페이지 · Infobip Airlines</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <div class="page-head">
+    <div class="page-head-inner">
+      <h1>마이페이지</h1>
+      <p>내 프로필과 예매내역을 확인하고, 예약을 변경·취소할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="alert" id="alert"></div>
+
+    <div class="card" id="profileCard">
+      <h2>회원 정보</h2>
+      <div id="profile" class="muted">불러오는 중...</div>
+    </div>
+
+    <div class="card">
+      <h2>예매내역</h2>
+      <div id="bookings" class="muted">불러오는 중...</div>
+    </div>
+  </div>
+
+  <script type="module" src="app/mypage.js"></script>
+</body>
+</html>

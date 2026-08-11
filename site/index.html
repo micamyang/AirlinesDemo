@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infobip Airlines · 데모</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>어디로 떠나시나요?</h1>
+      <p>Infobip Airlines와 함께 더 스마트한 여행을 시작하세요.</p>
+    </div>
+  </section>
+
+  <form class="search-card" id="heroSearch">
+    <div class="trip-tabs">
+      <button type="button" class="trip-tab active" data-trip="round">왕복</button>
+      <button type="button" class="trip-tab" data-trip="oneway">편도</button>
+    </div>
+    <div class="search-row">
+      <div class="field">
+        <label>출발</label>
+        <select id="origin"></select>
+      </div>
+      <div class="field">
+        <label>도착</label>
+        <select id="dest"></select>
+      </div>
+      <div class="field">
+        <label>가는 날</label>
+        <input id="date" type="date" />
+      </div>
+      <div class="field" id="returnField">
+        <label>오는 날</label>
+        <input id="returnDate" type="date" />
+      </div>
+      <button class="btn-primary" type="submit">항공권 검색</button>
+    </div>
+  </form>
+
+  <main class="container">
+    <h2 class="section-title">무엇을 도와드릴까요?</h2>
+    <div class="grid">
+      <a class="tile" href="/booking.html">빠른 항공권 예매</a>
+      <a class="tile" href="/mypage.html">예약 조회</a>
+      <a class="tile" href="/flightinfo.html">운항 스케줄 조회</a>
+      <a class="tile" href="/flightinfo.html">출도착 현황</a>
+      <a class="tile" href="/service.html">예약 변경/취소 안내</a>
+      <a class="tile" href="/service.html">수하물 규정</a>
+      <a class="tile" href="/events.html">진행중인 이벤트</a>
+      <a class="tile" href="/service.html">멤버십 혜택</a>
+    </div>
+
+    <div class="quick-row">
+      <a class="chip" href="/booking.html?destination=NRT&auto=1">도쿄 특가</a>
+      <a class="chip" href="/booking.html?destination=BKK&auto=1">방콕 항공권</a>
+      <a class="chip" href="/service.html">자주 묻는 질문</a>
+      <a class="chip" href="/events.html">특가 소식</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Infobip Airlines — 데모용 웹사이트 (실제 항공사 아님) · Infobip People CDP 연동</p>
+  </footer>
+
+  <script type="module" src="app/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회원가입 · Infobip Airlines</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <div class="auth-wrap">
+    <div class="card">
+      <h2>회원가입</h2>
+      <div class="alert" id="alert"></div>
+      <form class="form" id="signupForm">
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="lastName">성</label>
+            <input id="lastName" name="lastName" placeholder="홍" />
+          </div>
+          <div class="form-row">
+            <label for="firstName">이름</label>
+            <input id="firstName" name="firstName" placeholder="길동" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="email">이메일 *</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-row">
+          <label for="phone">휴대폰</label>
+          <input id="phone" name="phone" placeholder="+8210..." />
+        </div>
+        <div class="form-row">
+          <label for="password">비밀번호 *</label>
+          <input id="password" name="password" type="password" required minlength="4" />
+        </div>
+        <button class="btn-primary" type="submit">가입하기</button>
+      </form>
+      <p class="switch">이미 회원이신가요? <a href="/login.html">로그인</a></p>
+    </div>
+  </div>
+
+  <script type="module" src="app/auth.js"></script>
+</body>
+</html>

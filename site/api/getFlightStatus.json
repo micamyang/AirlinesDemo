@@ -1,0 +1,11 @@
+{
+  "flight_no": "IB123",
+  "date": "2026-08-15",
+  "route": "서울(ICN) → 도쿄(NRT)",
+  "status": "지연",
+  "delay_min": 40,
+  "scheduled_departure": "09:20 (KST)",
+  "estimated_departure": "10:00 (KST)",
+  "gate": "132",
+  "note": "기상 영향으로 40분 지연되었습니다."
+}

@@ -1,0 +1,15 @@
+{
+  "member_id": "IBA00012345",
+  "name": "김민서",
+  "tier": "Gold",
+  "miles": 48250,
+  "miles_expiring": 3200,
+  "miles_expire_date": "2026-12-31",
+  "benefits": [
+    "위탁 수하물 +1개",
+    "우선 탑승 (Zone 1)",
+    "라운지 이용 (+동반 1인)",
+    "모든 좌석 무료 지정"
+  ],
+  "next_tier": "이미 최상위 등급입니다."
+}
