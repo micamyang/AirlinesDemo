@@ -141,46 +141,9 @@ async function personalizeLiveChat() {
   }
 }
 
-// 데모 mock 위젯(위젯 ID 미설정 시)
+// 데모 mock 위젯(사용 안 함 - 빈 함수 처리)
 function mountDemoChat() {
-  const el = document.createElement("div");
-  el.innerHTML = `
-    <button class="chat-fab" id="chatFab" aria-label="채팅 열기">💬</button>
-    <section class="chat-panel hidden" id="chatPanel">
-      <div class="chat-head"><span>Infobip Airlines 상담봇</span>
-        <button class="chat-close" id="chatClose">×</button></div>
-      <div class="chat-body" id="chatBody"><p class="chat-note">데모 챗봇 — 라이브챗 위젯 ID 미설정</p></div>
-      <div class="chat-input">
-        <input id="chatText" placeholder="메시지를 입력하세요..." />
-        <button class="btn-primary" id="chatSend">전송</button>
-      </div>
-    </section>`;
-  document.body.appendChild(el);
-
-  const panel = $("#chatPanel");
-  $("#chatFab").addEventListener("click", () => panel.classList.toggle("hidden"));
-  $("#chatClose").addEventListener("click", () => panel.classList.add("hidden"));
-
-  const addMsg = (text, who) => {
-    const d = document.createElement("div");
-    d.className = "msg " + who;
-    const s = document.createElement("span");
-    s.textContent = text;
-    d.appendChild(s);
-    $("#chatBody").appendChild(d);
-    $("#chatBody").scrollTop = $("#chatBody").scrollHeight;
-  };
-  addMsg("안녕하세요! Infobip Airlines 봇입니다. 무엇을 도와드릴까요?", "bot");
-
-  const send = () => {
-    const t = $("#chatText").value.trim();
-    if (!t) return;
-    addMsg(t, "user");
-    $("#chatText").value = "";
-    setTimeout(() => addMsg("문의 감사합니다. 실제 상담은 라이브챗 위젯 연결 후 제공됩니다. (데모)", "bot"), 400);
-  };
-  $("#chatSend").addEventListener("click", send);
-  $("#chatText").addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+  // 가짜 위젯을 생성하지 않고 스킵
 }
 
 // ── 이벤트 트래킹 (백엔드 → People) ─────────────────────────────
