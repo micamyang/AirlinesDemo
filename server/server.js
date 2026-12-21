@@ -732,11 +732,15 @@ app.get("/api/livechat-token", requireAuth, (req, res) => {
 const SITE_DIR = path.join(__dirname, "..");
 app.use(express.static(SITE_DIR));
 
-app.listen(PORT, () => {
-  console.log(`Infobip Airlines demo → http://localhost:${PORT}`);
-  console.log(`  static: ${SITE_DIR}`);
-  console.log(`  infobip: enabled=${infobip.enabled()} mode=${infobip.MODE}`);
-});
+if (process.env.VERCEL !== "1") {
+  app.listen(PORT, () => {
+    console.log(`Infobip Airlines demo → http://localhost:${PORT}`);
+    console.log(`  static: ${SITE_DIR}`);
+    console.log(`  infobip: enabled=${infobip.enabled()} mode=${infobip.MODE}`);
+  });
+}
+
+module.exports = app;
 
 
 // ── 카탈로그 디버그(관리용) ─────────────────────────────────────
