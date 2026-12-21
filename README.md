@@ -1,33 +1,78 @@
-# Infobip Airlines — AI Agent Demo
+# Infobip Airlines demo
 
-A demo customer-service chatbot built on the Infobip AI Agents (AgentOS) platform.
-Architecture: **1 Orchestrator + 4 sub-agents** (Booking, Flight Info, Knowledge, Benefits).
+## 구조
 
-## Files
-| File | What it is |
-|------|-----------|
-| `1_orchestrator_agent.md` | Main router (Orchestrator agent) instructions + structured output |
-| `2_booking_agent.md` | Booking Agent instructions + tools |
-| `3_flight_info_agent.md` | Flight Info Agent instructions + tools |
-| `4_benefits_agent.md` | Benefits/Membership Agent instructions + tools |
-| `5_knowledge_agent.md` | Knowledge Agent config + upload instructions |
-| `6_demo_script.md` | 고객 미팅 시연 스크립트 (질문 예시 + 예상 답변 흐름) |
-| `knowledge/` | Policy & FAQ docs (한국어) to zip and upload to the Knowledge Agent |
+```text
+./
+├── ./app/
+│   ├── ./app/common.js
+│   ├── ./app/home.js
+│   ├── ./app/booking.js
+│   ├── ./app/mypage.js
+│   ├── ./app/auth.js
+│   ├── ./app/events.js
+│   ├── ./app/flightinfo.js
+│   └── ./app/service.js
+├── ./api/
+│   ├── ./api/getBooking.json
+│   ├── ./api/getFlightStatus.json
+│   ├── ./api/getFlightSchedule.json
+│   ├── ./api/getMemberBenefits.json
+│   └── ./api/getPromotions.json
+├── ./server/
+│   ├── ./server/server.js
+│   ├── ./server/infobip.js
+│   ├── ./server/livechat.js
+│   ├── ./server/store.js
+│   ├── ./server/flights.data.js
+│   ├── ./server/events.config.js
+│   └── ./server/README.md
+├── ./index.html
+├── ./login.html
+├── ./mypage.html
+├── ./events.html
+├── ./flightinfo.html
+└── ./service.html
+```
 
-## Button → agent mapping (from the screenshot)
-| Button | Agent |
-|--------|-------|
-| 빠른 항공권 예매 / 예약 조회 / 예약 변경·취소 / 모바일탑승권 발급 | Booking Agent |
-| 운항 스케줄 조회 / 출도착 현황 / 공항 혼잡도 / 공항정보 | Flight Info Agent |
-| 수하물 규정 / 자주 묻는 질문 | Knowledge Agent |
-| 부가서비스·제휴혜택 / 나의 보유 혜택 / 진행중인 이벤트 / 특가 소식 받기 | Benefits Agent |
+## 로컬 실행
 
-## Build order in Infobip
-1. Create the 4 sub-agents (Booking, Flight Info, Benefits = General-purpose; Knowledge = Knowledge agent).
-2. Add & **publish** each sub-agent's Answers components / MCP tools.
-3. Upload the zipped `knowledge/` folder to the Knowledge Agent (≤7 MB, no subfolders).
-4. Create the Orchestrator, paste its instructions, and **Add agent** for all 4 sub-agents.
-5. Test, then release. Re-release the Orchestrator whenever a sub-agent changes (version pinning).
+서버는 `./server/server.js` 를 실행합니다.
 
-> All demo data (fees, tiers, formats) is fictional for Infobip Airlines.
-> Tool IDs (PNR `^[A-Z0-9]{6}$`, flight `^IB\d{3,4}$`, member `^IBA\d{8}$`) are demo formats.
+```bash
+cd ./server
+node ./server.js
+```
+
+브라우저는 루트 HTML 파일들을 열면 됩니다.
+
+## API
+
+프론트가 사용하는 주요 경로는 모두 서버의 `/api/*` 엔드포인트입니다.
+
+- `GET /api/routes`
+- `GET /api/flights`
+- `GET /api/flight-status/:flightNo`
+- `POST /api/bookings`
+- `GET /api/me`
+- `GET /api/me/bookings`
+- `POST /api/track`
+- `GET /api/config`
+- `GET /api/livechat-token`
+
+## Live Chat
+
+- 위젯 ID는 `INFOBIP_LIVECHAT_WIDGET_ID`
+- 개인화 JWT는 `INFOBIP_LIVECHAT_SECRET_KEY_ID` / `INFOBIP_LIVECHAT_SECRET`
+- 위젯은 `./app/common.js` 에서 로드
+
+## Infobip People
+
+- `INFOBIP_BASE_URL`
+- `INFOBIP_API_KEY`
+- `INFOBIP_MODE=strict`
+
+## 메모
+
+- 이제부터 파일 경로는 전부 `./` 기준으로만 보면 됩니다.
+- 옛 `site/` 구조 설명은 제거했습니다.

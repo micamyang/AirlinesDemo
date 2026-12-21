@@ -193,9 +193,10 @@ a { color: inherit; }
 .form-row { display: flex; flex-direction: column; gap: 6px; }
 .form-row label { font-size: 13px; color: var(--muted); font-weight: 600; }
 .form-row input, .form-row select {
-  border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 15px;
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 15px;
 }
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.form-grid .form-row { min-width: 0; }
 .auth-wrap { max-width: 460px; margin: 56px auto; }
 .auth-wrap .switch { text-align: center; margin-top: 16px; font-size: 14px; color: var(--muted); }
 .auth-wrap .switch a { color: var(--brand); text-decoration: none; font-weight: 700; }
@@ -218,6 +219,7 @@ a { color: inherit; }
 .badge.confirmed { background: #e8f6ee; color: #1a7f42; }
 .badge.cancelled { background: #f0f0f3; color: #6b6b76; }
 .badge.delay { background: #fff4e5; color: #b26a00; }
+.badge.pending { background: #fff4e5; color: #b26a00; }
 .badge.ok { background: #e8f6ee; color: #1a7f42; }
 .badge.cancel { background: #fdecea; color: #b3141a; }
 
@@ -229,9 +231,14 @@ a { color: inherit; }
   transition: .15s;
 }
 .flight-row:hover { box-shadow: var(--shadow-sm); border-color: #dcdce4; }
+.flight-row.selected { border-color: var(--brand); background: #fff7f7; }
 .flight-row .fx-time { font-size: 20px; font-weight: 800; }
 .flight-row .fx-meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
 .flight-row .fx-fare { font-size: 20px; font-weight: 800; color: var(--brand); }
+.payment-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+.payment-summary > div { background: var(--bg-soft); border-radius: 12px; padding: 14px; font-size: 14px; }
+.payment-summary strong { display: block; margin-bottom: 6px; }
+@media (max-width: 720px) { .payment-summary { grid-template-columns: 1fr; } }
 
 /* 프로모/이벤트 카드 */
 .promo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -261,6 +268,9 @@ a { color: inherit; }
 .faq details p { color: var(--muted); margin: 0 0 14px; }
 
 .row-actions { display: flex; gap: 8px; }
+.inline-action { display: flex; gap: 8px; align-items: center; }
+.inline-action input { flex: 1; min-width: 0; }
+.hidden { display: none !important; }
 .muted { color: var(--muted); }
 .mt-16 { margin-top: 16px; }
 

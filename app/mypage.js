@@ -17,7 +17,7 @@ const alertEl = $("#alert");
 if (me) {
   $("#profile").innerHTML = `
     <table class="table">
-      <tr><th>이름</th><td>${escapeHtml((me.lastName || "") + (me.firstName || "") || me.email)}</td></tr>
+      <tr><th>이름</th><td>${escapeHtml([me.firstName, me.lastName].filter(Boolean).join(" ") || me.email)}</td></tr>
       <tr><th>이메일</th><td>${escapeHtml(me.email)}</td></tr>
       <tr><th>휴대폰</th><td>${escapeHtml(me.phone || "-")}</td></tr>
       <tr><th>회원등급</th><td>${escapeHtml(me.tier || "Blue")}</td></tr>
@@ -37,32 +37,43 @@ async function loadBookings() {
 }
 
 function statusBadge(s) {
-  return s === "CANCELLED"
-    ? `<span class="badge cancelled">취소됨</span>`
-    : `<span class="badge confirmed">확정</span>`;
+  if (s === "CANCELLED") return `<span class="badge cancelled">취소됨</span>`;
+  if (s === "Booked") return `<span class="badge pending">결제 대기</span>`;
+  return `<span class="badge confirmed">확정</span>`;
 }
 
+let currentBookings = [];
+
 function renderBookings(list) {
+  currentBookings = Array.isArray(list) ? list : [];
   if (!list || !list.length) {
     $("#bookings").innerHTML = `<p class="muted">예매내역이 없습니다. <a href="/booking.html">항공권 예약하기</a></p>`;
     return;
   }
-  const rows = list.map((b) => `
+  const rows = currentBookings.map((b) => {
+    const route = b.trip_type === "roundtrip"
+      ? `${b.origin} → ${b.destination} / ${b.return_origin || b.destination} → ${b.return_destination || b.origin}`
+      : `${b.origin} → ${b.destination}`;
+    const fareTotal = Number(b.total_fare || (b.fare + (b.return_fare || 0)) * (b.passengers || 1));
+    return `
     <tr>
       <td><b>${b.pnr}</b></td>
-      <td>${b.origin} → ${b.destination}</td>
-      <td>${escapeHtml(b.date || "-")}</td>
-      <td>${b.flight_no}</td>
+      <td>${route}</td>
+      <td>${escapeHtml(b.date || "-")}${b.trip_type === "roundtrip" && b.return_date ? `<br><span class="muted">복귀: ${escapeHtml(b.return_date)}</span>` : ""}</td>
+      <td>${b.flight_no}${b.trip_type === "roundtrip" && b.return_flight_no ? `<br><span class="muted">복귀: ${b.return_flight_no}</span>` : ""}</td>
       <td>${escapeHtml(b.cabin || "-")}</td>
       <td>${b.passengers}명</td>
-      <td>${won(b.fare * (b.passengers || 1))}</td>
+      <td>${won(fareTotal)}</td>
       <td>${statusBadge(b.status)}</td>
       <td class="row-actions">
+        ${b.status === "Booked" ? `<button class="btn-ghost payment-btn" data-pnr="${b.pnr}" data-item="${b.catalogItemId}">결제하기</button>` : ""}
         ${b.status === "CANCELLED" ? "" : `
           <button class="btn-ghost change-btn" data-pnr="${b.pnr}">변경</button>
           <button class="btn-ghost cancel-btn" data-pnr="${b.pnr}">취소</button>`}
       </td>
-    </tr>`).join("");
+    </tr>`;
+  }).join("");
+
 
   $("#bookings").innerHTML = `
     <table class="table">
@@ -74,6 +85,8 @@ function renderBookings(list) {
 
   $("#bookings").querySelectorAll(".cancel-btn").forEach((btn) =>
     btn.addEventListener("click", () => cancelBooking(btn.dataset.pnr, btn)));
+  $("#bookings").querySelectorAll(".payment-btn").forEach((btn) =>
+    btn.addEventListener("click", () => openPayment(btn.dataset.pnr)));
   $("#bookings").querySelectorAll(".change-btn").forEach((btn) =>
     btn.addEventListener("click", () => changeBooking(btn.dataset.pnr, btn)));
 }
@@ -91,16 +104,17 @@ async function cancelBooking(pnr, btn) {
   }
 }
 
-async function changeBooking(pnr, btn) {
-  const date = prompt("변경할 출발일을 입력하세요 (YYYY-MM-DD). 비우면 유지:", "");
-  if (date === null) return; // 취소
-  btn.disabled = true;
-  try {
-    await api(`/api/bookings/${pnr}`, { method: "PATCH", body: { action: "change", date: date || undefined } });
-    showAlert(alertEl, `예약 ${pnr} 변경 완료.`, "ok");
-    loadBookings();
-  } catch (err) {
-    showAlert(alertEl, err.message);
-    btn.disabled = false;
-  }
+function openPayment(pnr) {
+  const booking = currentBookings.find((b) => b.pnr === pnr);
+  if (!booking) return;
+  const url = `/payment.html?pnr=${encodeURIComponent(booking.pnr)}&amount=${encodeURIComponent(booking.total_fare)}&name=${encodeURIComponent([me?.firstName, me?.lastName].filter(Boolean).join(" ") || me?.email || "")}&email=${encodeURIComponent(booking.email || me?.email || "")}&trip_type=${encodeURIComponent(booking.trip_type)}`;
+  location.href = url;
+}
+
+function changeBooking(pnr) {
+  const booking = currentBookings.find((b) => b.pnr === pnr);
+  if (!booking) return;
+
+  const nextUrl = `/booking.html?mode=change&source_pnr=${encodeURIComponent(booking.pnr)}&origin=${encodeURIComponent(booking.origin || "")}&destination=${encodeURIComponent(booking.destination || "")}&trip_type=${encodeURIComponent(booking.trip_type === "Round" ? "roundtrip" : "oneway")}&date=${encodeURIComponent(booking.date || "")}&return_date=${encodeURIComponent(booking.return_date || "")}&passengers=${encodeURIComponent(String(booking.passengers || 1))}`;
+  location.href = nextUrl;
 }

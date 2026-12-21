@@ -70,26 +70,67 @@ async function createPerson({ email, phone, firstName, lastName, customAttribute
     if (email) contactInformation.email = [{ address: email }];
     if (withPhone && num) contactInformation.phone = [{ number: num }];
     return {
-      firstName,
-      lastName,
       contactInformation,
+      firstName: firstName || undefined,
+      lastName: lastName || undefined,
       ...(customAttributes ? { customAttributes } : {}),
     };
   };
 
-  try {
-    return await call("POST", "/people/2/persons", build(!!num));
-  } catch (e) {
-    // 전화번호가 '유효한 목적지'가 아니면(code 103) 전화 없이 재시도 → 가입은 성공시킴
-    const invalidPhone =
-      num && e.status === 400 &&
-      JSON.stringify(e.body || "").includes("contacts") &&
-      JSON.stringify(e.body || "").includes("103");
-    if (invalidPhone) {
-      console.warn(`[person] phone rejected(103), retrying without phone: ${email}`);
-      return call("POST", "/people/2/persons", build(false));
+  const attempts = [
+    { label: "body-createPerson-true", path: "/people/2/persons?createPerson=true", body: build(!!num) },
+    { label: "body-default", path: "/people/2/persons", body: build(!!num) },
+  ];
+
+  let lastErr = null;
+  for (const attempt of attempts) {
+    try {
+      const created = await call("POST", attempt.path, attempt.body);
+      return created;
+    } catch (e) {
+      lastErr = e;
+      const invalidPhone =
+        num && e.status === 400 &&
+        JSON.stringify(e.body || "").includes("contacts") &&
+        JSON.stringify(e.body || "").includes("103");
+      if (invalidPhone) {
+        console.warn(`[person] phone rejected(103), retrying without phone: ${email}`);
+        try {
+          return await call("POST", attempt.path, build(false));
+        } catch (e2) {
+          lastErr = e2;
+        }
+      }
+      console.warn(`[person] create attempt failed (${attempt.label}) for ${email}: ${e.status || ""}`);
     }
-    throw e;
+  }
+
+  throw lastErr;
+}
+
+async function upsertPerson({ email, phone, firstName, lastName, customAttributes }) {
+  if (!enabled()) return { skipped: true };
+  try {
+    return await createPerson({ email, phone, firstName, lastName, customAttributes });
+  } catch (createErr) {
+    try {
+      const existing = await getPersonByEmail(email);
+      if (existing) {
+        await patchPersonByEmail(email, {
+          firstName: firstName || undefined,
+          lastName: lastName || undefined,
+          contactInformation: {
+            email: [{ address: email }],
+            ...(phone ? { phone: [{ number: normalizePhone(phone) || phone } ] } : {}),
+          },
+          ...(customAttributes ? { customAttributes } : {}),
+        });
+        return existing;
+      }
+    } catch (lookupErr) {
+      throw createErr;
+    }
+    throw createErr;
   }
 }
 
@@ -132,4 +173,29 @@ async function sendEvent(definitionId, email, properties, eventId) {
   });
 }
 
-module.exports = { enabled, createPerson, patchPersonByEmail, getPersonByEmail, sendEvent, MODE };
+async function createCatalogItem(catalogId, item) {
+  if (!enabled()) return { skipped: true };
+  const path = `/catalogs/1/catalogs/${encodeURIComponent(catalogId)}/items`;
+  return call("POST", path, item);
+}
+
+async function getCatalogItems(catalogId, queryFilter = "") {
+  if (!enabled()) return { skipped: true };
+  const q = queryFilter ? `?queryFilter=${encodeURIComponent(queryFilter)}` : "";
+  const path = `/catalogs/1/catalogs/${encodeURIComponent(catalogId)}/items${q}`;
+  return call("GET", path);
+}
+
+async function deleteCatalogItem(catalogId, itemId) {
+  if (!enabled()) return { skipped: true };
+  const path = `/catalogs/1/catalogs/${encodeURIComponent(catalogId)}/items/${encodeURIComponent(itemId)}`;
+  return call("DELETE", path);
+}
+
+async function updateCatalogItem(catalogId, itemId, item) {
+  if (!enabled()) return { skipped: true };
+  const path = `/catalogs/1/catalogs/${encodeURIComponent(catalogId)}/items/${encodeURIComponent(itemId)}`;
+  return call("PATCH", path, item);
+}
+
+module.exports = { enabled, createPerson, upsertPerson, patchPersonByEmail, getPersonByEmail, sendEvent, createCatalogItem, getCatalogItems, deleteCatalogItem, updateCatalogItem, MODE, normalizePhone };

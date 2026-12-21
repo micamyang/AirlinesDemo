@@ -11,7 +11,7 @@ module.exports = {
   FLIGHT_SEARCH: "flightsearch",       // 항공권 검색
   FLIGHT_BOOKED: "flightbooked",       // 항공권 예매 완료
   BOOKING_CHANGED: "bookingchanged",   // 예약 변경
-  BOOKING_CANCELLED: "bookingcancelled", // 예약 취소
+  BOOKING_CANCELLED: "flightcanceled", // 예약 취소 (포털 Event ID: flightcanceled)
   PAGE_VIEW: "pageview",               // 페이지 조회
   PROMO_VIEW: "promoview",             // 이벤트/특가 조회
 };

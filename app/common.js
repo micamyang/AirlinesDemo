@@ -28,7 +28,27 @@ export async function getMe() {
 
 export async function logout() {
   try { await api("/auth/logout", { method: "POST" }); } catch {}
+  // 라이브챗 위젯의 방문자 세션도 리셋해야 함. 안 하면 위젯이 이전 로그인 유저를
+  // 계속 authenticated로 물고 있어서 챗봇(Answers)이 사용자 정보(이메일)를 끌어와
+  // 로그인 유저용 분기로 감. 'clear'는 'logout'과 동일하되 비인증 상태에서도 안전.
+  //
+  // ⚠️ clear는 위젯을 리로드하는 비동기 작업이라, 완료 콜백을 기다렸다가 이동해야 함.
+  //    바로 location.href로 넘어가면 clear가 끝나기 전에 페이지가 잘림.
+  await resetLiveChat();
   location.href = "/index.html";
+}
+
+// 위젯 세션 리셋을 기다리는 래퍼. 콜백이 오면 즉시 resolve, 안 오면 타임아웃으로 진행.
+function resetLiveChat() {
+  return new Promise((resolve) => {
+    if (!window.liveChat) { console.log("[logout] liveChat 위젯 없음 — clear 스킵"); return resolve(); }
+    let done = false;
+    const finish = (why) => { if (done) return; done = true; console.log("[logout] liveChat clear 완료:", why); resolve(); };
+    try {
+      window.liveChat("clear", null, (e, r) => finish(e ? "err:" + e : "cb:" + JSON.stringify(r)));
+    } catch (e) { return finish("throw:" + e.message); }
+    setTimeout(() => finish("timeout"), 1200); // 콜백 안 와도 로그아웃은 진행
+  });
 }
 
 // ── 공통 상단바 렌더링 ──────────────────────────────────────────
@@ -69,14 +89,23 @@ export async function renderTopbar(activeHref) {
 }
 
 // ── 챗 위젯 ──────────────────────────────────────────────────────
-// 서버 /api/config 에 liveChatWidgetId 가 있으면 → 실제 Infobip 라이브챗 위젯 로드.
-// 없으면 → 데모 mock 위젯으로 폴백(위젯 미설정 시에도 데모가 돌아가도록).
+// 서버 설정이 있으면 실제 Infobip 라이브챗 위젯을 로드하고,
+// 설정이 없거나 실패하면 데모 mock 위젯으로 폴백한다.
 export async function mountChatWidget() {
   let widgetId = null;
   try { widgetId = (await api("/api/config")).liveChatWidgetId; } catch {}
   if (widgetId) mountInfobipLiveChat(widgetId);
   else mountDemoChat();
 }
+
+export function forceLiveChat() {
+  const widgetId = (window.__LIVECHAT_WIDGET_ID__ || "").trim();
+  if (!widgetId) return false;
+  mountInfobipLiveChat(widgetId);
+  return true;
+}
+
+window.forceLiveChat = forceLiveChat;
 
 // 실제 Infobip 라이브챗: 공식 설치 스니펫을 동적으로 주입.
 // 위젯 스크립트가 자체 런처(FAB)를 렌더하므로 우리 mock 버튼은 띄우지 않음.
@@ -156,8 +185,47 @@ function mountDemoChat() {
 
 // ── 이벤트 트래킹 (백엔드 → People) ─────────────────────────────
 export async function track(type, properties = {}) {
-  try { await api("/api/track", { method: "POST", body: { type, ...properties } }); }
-  catch (e) { /* 데모: 트래킹 실패는 화면을 막지 않음 */ console.warn("track fail", type, e.message); }
+  try {
+    const res = await api("/api/track", { method: "POST", body: { type, ...properties } });
+    console.log("track ok", type, res);
+  }
+  catch (e) { /* 데모: 트래킹 실패는 화면을 막지 않음 */ console.warn("track fail", type, e.message, e.data || ""); }
+}
+
+window.__track = track;
+window.__api = api;
+window.__qs = qs;
+window.__mountChatWidget = mountChatWidget;
+window.__forceLiveChat = forceLiveChat;
+window.__renderTopbar = renderTopbar;
+window.__getMe = getMe;
+window.__logout = logout;
+window.__trackPageView = trackPageView;
+window.__showAlert = showAlert;
+window.__won = won;
+window.__escapeHtml = escapeHtml;
+window.__$ = $;
+window.__$$ = $$;
+
+if (!window.__LIVECHAT_WIDGET_ID__) {
+  window.__LIVECHAT_WIDGET_ID__ = "bfc623f7-e143-4178-a0d3-82e39eb38c5b";
+}
+if (!window.__LIVECHAT_SECRET_KEY_ID__) {
+  window.__LIVECHAT_SECRET_KEY_ID__ = "885ea5cd-3add-471f-bcb6-509561704dde";
+}
+if (!window.__LIVECHAT_SECRET__) {
+  window.__LIVECHAT_SECRET__ = "6Pcc6gIX+k+NGPlPRz64SnXWmdfCC0C3kkRXVzfHVxY=";
+}
+window.forceLiveChat = forceLiveChat;
+window.liveChat = window.liveChat || undefined;
+window.mountChatWidget = mountChatWidget;
+window.forceLiveChat();
+window.__LIVECHAT_READY__ = true;
+
+if (location.pathname === "/index.html" || location.pathname === "/" ) {
+  setTimeout(() => {
+    try { window.forceLiveChat(); } catch {}
+  }, 500);
 }
 export function trackPageView(page) {
   track("page_view", { page, path: location.pathname });

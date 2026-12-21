@@ -28,20 +28,27 @@ await loadOrigins();
 // 왕복/편도 탭: 편도면 '오는 날' 숨김
 const tabs = document.querySelectorAll(".trip-tab");
 const returnField = $("#returnField");
+const returnDateInput = $("#returnDate");
+let heroTrip = "roundtrip";
+
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     tabs.forEach((t) => t.classList.remove("active"));
     tab.classList.add("active");
-    if (returnField) returnField.style.display = tab.dataset.trip === "oneway" ? "none" : "";
+    heroTrip = tab.dataset.trip === "oneway" ? "oneway" : "roundtrip";
+    if (returnField) returnField.style.display = heroTrip === "oneway" ? "none" : "";
+    if (returnDateInput) returnDateInput.required = heroTrip === "roundtrip";
   });
 });
 
 $("#heroSearch").addEventListener("submit", (e) => {
   e.preventDefault();
   const origin = originSel.value;
-  const dest = destSel.value;
+  const destination = destSel.value;
   const date = $("#date").value;
-  const qs = new URLSearchParams({ origin, destination: dest, auto: "1" });
+  const returnDate = returnDateInput?.value || "";
+  const qs = new URLSearchParams({ origin, destination, auto: "1", trip_type: heroTrip });
   if (date) qs.set("date", date);
+  if (heroTrip === "roundtrip" && returnDate) qs.set("return_date", returnDate);
   location.href = `/booking.html?${qs.toString()}`;
 });

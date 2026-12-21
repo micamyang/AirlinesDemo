@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>결제하기 · Infobip Airlines</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <div class="page-head">
+    <div class="page-head-inner">
+      <h1>결제하기</h1>
+      <p>예약 정보를 확인하고 결제를 완료하세요.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="alert" id="alert"></div>
+
+    <div class="card">
+      <h2>결제 정보</h2>
+      <div id="bookingInfo" class="payment-summary"></div>
+    </div>
+
+    <div class="card mt-16">
+      <h2>결제 수단</h2>
+      <form class="form wide" id="payForm">
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="cardNumber">카드 번호</label>
+            <input id="cardNumber" type="text" placeholder="1234 5678 9012 3456" />
+          </div>
+          <div class="form-row">
+            <label for="cardName">카드 명의</label>
+            <input id="cardName" type="text" placeholder="홍길동" />
+          </div>
+          <div class="form-row">
+            <label for="expiry">만료일</label>
+            <input id="expiry" type="text" placeholder="MM/YY" />
+          </div>
+          <div class="form-row">
+            <label for="cvc">CVC</label>
+            <input id="cvc" type="text" placeholder="123" />
+          </div>
+        </div>
+        <button class="btn-primary" type="submit">결제하기</button>
+      </form>
+    </div>
+
+    <div id="result" class="mt-16"></div>
+  </div>
+
+  <script type="module" src="app/payment.js"></script>
+</body>
+</html>

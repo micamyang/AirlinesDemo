@@ -22,7 +22,6 @@ function save(name, data) {
 const users = load("users.json", {});
 // bookings: [ { pnr, email, ... } ]
 const bookings = load("bookings.json", []);
-
 module.exports = {
   users,
   bookings,

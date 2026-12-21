@@ -17,7 +17,7 @@ server/
 ├── .env               실제 설정(키). git 제외.
 ├── .env.example       설정 템플릿
 └── data/              users.json, bookings.json (자동 생성, git 제외)
-../site/
+../
 ├── index.html         홈 (히어로 검색 → 예약)
 ├── signup/login.html  회원가입·로그인 (→ People person 생성)
 ├── booking.html       항공권 검색·예매 (flight_search / flight_booked 이벤트)
@@ -50,6 +50,7 @@ npm start                 # → http://localhost:3000
 | `INFOBIP_LIVECHAT_WIDGET_ID` | 라이브챗 위젯 ID(**공개 값** — 프론트에 노출돼도 됨). 없으면 데모 mock 챗 위젯 사용 |
 | `INFOBIP_LIVECHAT_SECRET_KEY_ID` | 라이브챗 시크릿 키의 **ID**(JWT `ski`). 개인화(로그인 연동)용 |
 | `INFOBIP_LIVECHAT_SECRET` | 라이브챗 시크릿 키의 **base64 값**(**비밀! 서버 전용**). JWT 서명에 사용 |
+| `INFOBIP_SMS_SENDER` | SMS 발송 번호(sender). 기본값 `15997205` |
 | `PORT`             | 기본 3000 |
 | `SESSION_SECRET`   | 세션 쿠키 서명 키 (데모용, 변경 권장) |
 

@@ -1,4 +1,4 @@
-// 데모용 운항 스케줄/상태 mock 데이터 (기존 site/api/*.json 스키마 계승)
+// 데모용 운항 스케줄/상태 mock 데이터
 
 // 공항 코드 → 표시명(프론트 select 라벨용)
 const AIRPORTS = {
@@ -67,7 +67,91 @@ const SCHEDULE = {
     { flight_no: "IB882", departure: "08:00", arrival: "09:15", cabin: "이코노미", fare_from: 55000 },
     { flight_no: "IB886", departure: "19:30", arrival: "20:45", cabin: "이코노미", fare_from: 68000 },
   ],
+
+  // ── 복귀편 스케줄 ──
+  "NRT-ICN": [
+    { flight_no: "IB124", departure: "12:40", arrival: "15:05", cabin: "이코노미/비즈니스", fare_from: 192000 },
+    { flight_no: "IB126", departure: "15:20", arrival: "17:45", cabin: "이코노미/비즈니스", fare_from: 196000 },
+    { flight_no: "IB128", departure: "18:10", arrival: "20:35", cabin: "이코노미/비즈니스", fare_from: 208000 },
+    { flight_no: "IB132", departure: "21:55", arrival: "00:20", cabin: "이코노미", fare_from: 169000 },
+    { flight_no: "IB134", departure: "23:10", arrival: "01:35", cabin: "이코노미", fare_from: 165000 },
+  ],
+  "KIX-ICN": [
+    { flight_no: "IB216", departure: "11:20", arrival: "13:15", cabin: "이코노미/비즈니스", fare_from: 181000 },
+    { flight_no: "IB218", departure: "13:40", arrival: "15:35", cabin: "이코노미/비즈니스", fare_from: 183000 },
+    { flight_no: "IB220", departure: "18:00", arrival: "19:55", cabin: "이코노미", fare_from: 161000 },
+    { flight_no: "IB224", departure: "20:15", arrival: "22:10", cabin: "이코노미", fare_from: 158000 },
+  ],
+  "BKK-ICN": [
+    { flight_no: "IB403", departure: "01:20", arrival: "08:10", cabin: "이코노미/비즈니스", fare_from: 293000 },
+    { flight_no: "IB405", departure: "09:30", arrival: "16:20", cabin: "이코노미/비즈니스", fare_from: 297000 },
+    { flight_no: "IB407", departure: "11:35", arrival: "18:25", cabin: "이코노미", fare_from: 252000 },
+    { flight_no: "IB409", departure: "23:15", arrival: "06:05", cabin: "이코노미", fare_from: 248000 },
+  ],
+  "DAD-ICN": [
+    { flight_no: "IB513", departure: "15:10", arrival: "22:00", cabin: "이코노미/비즈니스", fare_from: 235000 },
+    { flight_no: "IB515", departure: "17:45", arrival: "00:35", cabin: "이코노미/비즈니스", fare_from: 238000 },
+    { flight_no: "IB517", departure: "23:55", arrival: "06:45", cabin: "이코노미", fare_from: 208000 },
+    { flight_no: "IB519", departure: "01:10", arrival: "08:00", cabin: "이코노미", fare_from: 206000 },
+  ],
+  "TPE-ICN": [
+    { flight_no: "IB602", departure: "10:50", arrival: "14:40", cabin: "이코노미/비즈니스", fare_from: 174000 },
+    { flight_no: "IB604", departure: "13:15", arrival: "17:05", cabin: "이코노미/비즈니스", fare_from: 176000 },
+    { flight_no: "IB606", departure: "18:05", arrival: "21:55", cabin: "이코노미", fare_from: 153000 },
+    { flight_no: "IB608", departure: "21:40", arrival: "01:30", cabin: "이코노미", fare_from: 151000 },
+  ],
+  "KIX-GMP": [
+    { flight_no: "IB722", departure: "11:05", arrival: "13:00", cabin: "이코노미", fare_from: 167000 },
+    { flight_no: "IB726", departure: "17:15", arrival: "19:10", cabin: "이코노미/비즈니스", fare_from: 190000 },
+  ],
+  "CJU-GMP": [
+    { flight_no: "IB883", departure: "10:10", arrival: "11:25", cabin: "이코노미", fare_from: 56000 },
+    { flight_no: "IB887", departure: "21:00", arrival: "22:15", cabin: "이코노미", fare_from: 69000 },
+  ],
+  "CJU-PUS": [
+    { flight_no: "IB872", departure: "09:05", arrival: "10:10", cabin: "이코노미", fare_from: 59000 },
+    { flight_no: "IB876", departure: "18:15", arrival: "19:20", cabin: "이코노미", fare_from: 67000 },
+  ],
+  "FUK-PUS": [
+    { flight_no: "IB942", departure: "12:20", arrival: "13:35", cabin: "이코노미", fare_from: 134000 },
+    { flight_no: "IB944", departure: "19:10", arrival: "20:25", cabin: "이코노미", fare_from: 129000 },
+  ],
+  "NRT-PUS": [
+    { flight_no: "IB932", departure: "11:40", arrival: "14:00", cabin: "이코노미/비즈니스", fare_from: 200000 },
+    { flight_no: "IB934", departure: "14:25", arrival: "16:45", cabin: "이코노미/비즈니스", fare_from: 203000 },
+    { flight_no: "IB936", departure: "19:50", arrival: "22:10", cabin: "이코노미", fare_from: 178000 },
+    { flight_no: "IB938", departure: "22:15", arrival: "00:35", cabin: "이코노미", fare_from: 175000 },
+  ],
+  "NRT-GMP": [
+    { flight_no: "IB142", departure: "11:30", arrival: "13:55", cabin: "이코노미/비즈니스", fare_from: 182000 },
+    { flight_no: "IB144", departure: "18:45", arrival: "21:10", cabin: "이코노미", fare_from: 165000 },
+  ],
+  "KIX-PUS": [
+    { flight_no: "IB228", departure: "09:00", arrival: "11:05", cabin: "이코노미", fare_from: 170000 },
+    { flight_no: "IB230", departure: "20:20", arrival: "22:25", cabin: "이코노미", fare_from: 158000 },
+  ],
+  "BKK-GMP": [
+    { flight_no: "IB412", departure: "00:50", arrival: "08:55", cabin: "이코노미/비즈니스", fare_from: 286000 },
+    { flight_no: "IB414", departure: "12:20", arrival: "20:25", cabin: "이코노미", fare_from: 244000 },
+  ],
+  "DAD-PUS": [
+    { flight_no: "IB522", departure: "14:30", arrival: "20:55", cabin: "이코노미/비즈니스", fare_from: 227000 },
+    { flight_no: "IB524", departure: "23:20", arrival: "05:45", cabin: "이코노미", fare_from: 203000 },
+  ],
+  "TPE-GMP": [
+    { flight_no: "IB612", departure: "09:25", arrival: "13:10", cabin: "이코노미/비즈니스", fare_from: 170000 },
+    { flight_no: "IB614", departure: "17:15", arrival: "21:00", cabin: "이코노미", fare_from: 149000 },
+  ],
 };
+
+function normalizeFlight(flight, origin, destination) {
+  return {
+    ...flight,
+    origin,
+    destination,
+    route: `${origin}-${destination}`,
+  };
+}
 
 const STATUS = {
   IB123: { status: "지연", delay_min: 40, gate: "132", note: "기상 영향으로 40분 지연되었습니다." },
@@ -80,7 +164,7 @@ const STATUS = {
 
 function schedule(origin, destination) {
   const key = `${origin}-${destination}`;
-  return SCHEDULE[key] || [];
+  return (SCHEDULE[key] || []).map((flight) => normalizeFlight(flight, origin, destination));
 }
 function status(flightNo) {
   return STATUS[flightNo] || { status: "정상", delay_min: 0, gate: "TBD", note: "정상 운항 예정입니다." };
