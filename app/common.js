@@ -207,6 +207,30 @@ window.__escapeHtml = escapeHtml;
 window.__$ = $;
 window.__$$ = $$;
 
+if (!window.__LIVECHAT_WIDGET_ID__) {
+  window.__LIVECHAT_WIDGET_ID__ = "bfc623f7-e143-4178-a0d3-82e39eb38c5b";
+}
+if (!window.__LIVECHAT_SECRET_KEY_ID__) {
+  window.__LIVECHAT_SECRET_KEY_ID__ = "885ea5cd-3add-471f-bcb6-509561704dde";
+}
+if (!window.__LIVECHAT_SECRET__) {
+  window.__LIVECHAT_SECRET__ = "6Pcc6gIX+k+NGPlPRz64SnXWmdfCC0C3kkRXVzfHVxY=";
+}
+window.forceLiveChat = forceLiveChat;
+window.liveChat = window.liveChat || undefined;
+window.mountChatWidget = mountChatWidget;
+window.forceLiveChat();
+window.__LIVECHAT_READY__ = true;
+
+if (location.pathname === "/index.html" || location.pathname === "/" ) {
+  setTimeout(() => {
+    try { window.forceLiveChat(); } catch {}
+  }, 500);
+}
+export function trackPageView(page) {
+  track("page_view", { page, path: location.pathname });
+}
+
 // ── 유틸 ────────────────────────────────────────────────────────
 export function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) =>
